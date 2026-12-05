@@ -9,7 +9,7 @@ app.use((req, res, next) => {
     const startedAt = new Date()
 
     res.on('finish', () => {
-        console.log(`${startedAt.toISOString()} - ${req.method} ${req.originalURL}`)
+        console.log(`${startedAt.toISOString()} - ${req.method} ${req.originalUrl}`)
     })
 
     next()
@@ -23,7 +23,7 @@ app.use('/api/projects', projectsRouter)
 app.use('/api/tasks', tasksRouter)
 
 app.use((req, res) => {
-    res.status(404).json({error: `Маршрут ${req.originalURL} не найден`})
+    res.status(404).json({error: `Маршрут ${req.originalUrl} не найден`})
 })
 
 app.use((err, req, res, next) => {
