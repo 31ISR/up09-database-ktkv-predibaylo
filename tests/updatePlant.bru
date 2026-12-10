@@ -1,0 +1,21 @@
+meta {
+  name: updatePlant
+  type: http
+  seq: 9
+}
+
+patch {
+  url: https://glowing-pancake-x565qx697gq6fpvqw-3000.app.github.dev/api/plantations/2
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "area": 9999
+  }
+}
+
+settings {
+  encodeUrl: true
+}

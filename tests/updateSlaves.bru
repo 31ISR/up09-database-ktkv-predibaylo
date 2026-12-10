@@ -1,0 +1,22 @@
+meta {
+  name: updateSlaves
+  type: http
+  seq: 13
+}
+
+patch {
+  url: https://glowing-pancake-x565qx697gq6fpvqw-3000.app.github.dev/api/plantations/4
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Joe2",
+    "weight": 55
+  }
+}
+
+settings {
+  encodeUrl: true
+}

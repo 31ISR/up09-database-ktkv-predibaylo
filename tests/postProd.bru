@@ -1,0 +1,24 @@
+meta {
+  name: postProd
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://glowing-pancake-x565qx697gq6fpvqw-3000.app.github.dev/api/products/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "cost": "product_test_idk",
+    "weight": 98,
+    "title": 8,
+    "quantity":123
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,21 @@
+meta {
+  name: updateProd
+  type: http
+  seq: 4
+}
+
+patch {
+  url: https://glowing-pancake-x565qx697gq6fpvqw-3000.app.github.dev/api/products/4
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "title": "test rename "
+  }
+}
+
+settings {
+  encodeUrl: true
+}
