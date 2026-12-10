@@ -11,6 +11,34 @@ db.exec(`
         created_at TEXT NOT NULL DEFAULT(datetime('now'))
     );  
 
+    CREATE TABLE IF NOT EXISTS products (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        cost INTEGER NOT NULL,
+        title TEXT NOT NULL,
+        weight INTEGER NOT NULL,
+        quantity INTEGER NOT NULL,
+        status INTEGER NOT NULL DEFAULT 0 CHECK (status IN (0, 1))
+    );
+
+
+    CREATE TABLE IF NOT EXISTS plantations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        area INTEGER NOT NULL,
+        product TEXT NOT NULL,
+        color_priority TEXT NOT NULL DEFAULT('black')
+    );
+
+
+    CREATE TABLE IF NOT EXISTS slaves (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        color TEXT NOT NULL DEFAULT('black'),
+        weight INTEGER NOT NULL,
+        plantation_id INTEGER NOT NULL,
+        FOREIGN KEY (plantation_id) REFERENCES plantations(id) ON DELETE CASCADE
+    );
+
+
     CREATE TABLE IF NOT EXISTS tasks (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         project_id INTEGER NOT NULL,

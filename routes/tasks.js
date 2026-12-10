@@ -1,6 +1,6 @@
 const express = require("express")
 const db = require("../db")
-
+//
 const router = express.Router()
 
 router.get("/", (req, res) => {
@@ -83,7 +83,6 @@ router.patch(("/:id"), (req,res) => {
         return res.status(400).json({ error: "id должен быть целым положительным числом" })
 
     }
-
 
     if (title) {
         const result = db.prepare("UPDATE projects SET title = ? WHERE id = ?").run(title)
