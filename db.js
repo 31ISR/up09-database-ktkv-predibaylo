@@ -5,11 +5,23 @@ const db = new Database("database.db")
 db.pragma("foreign_keys = ON")
 
 db.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE,
+        password TEXT NOT NULL UNIQUE,
+        email TEXT UNIQUE,
+        ROLE TEXT NOT NULL DEFAULT 'user' CHECK (role IN('user', 'admin')),
+        created_at TEXT NOT NULL DEFAULT(datetime('now'))
+    );
+
     CREATE TABLE IF NOT EXISTS projects (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
-        created_at TEXT NOT NULL DEFAULT(datetime('now'))
+        user_id INTEGER, 
+        created_at TEXT NOT NULL DEFAULT(datetime('now')),
+        FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     );  
+    
 
     CREATE TABLE IF NOT EXISTS products (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -27,6 +39,8 @@ db.exec(`
         product TEXT NOT NULL,
         color_priority TEXT NOT NULL DEFAULT('black')
     );
+
+
 
 
     CREATE TABLE IF NOT EXISTS slaves (

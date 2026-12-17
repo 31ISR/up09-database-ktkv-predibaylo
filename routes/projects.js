@@ -1,10 +1,21 @@
 const express = require("express")
 const db = require("../db")
+const { auth } = require("../middleware/auth")
+
 
 const router = express.Router()
+router.use(auth)
+function isAdmin(user) {
+    return user?.role === "admin"
+}
 
 router.get("/", (req, res) => {
-    const projects = db.prepare("SELECT * FROM projects ORDER BY id").all()
+    const projects = isAdmin(req.user) ? 
+    db.prepare("SELECT * FROM projects ORDER BY id").all() 
+        :db
+        .prepare("SELECT * FROM projects WHERE user_id = ? ORDER BY id")
+        .all(req.user.id)
+
     res.json(projects)
 })
 

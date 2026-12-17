@@ -3,6 +3,7 @@ const projectsRouter = require("./routes/projects")
 const tasksRouter = require("./routes/tasks")
 const productsRouter = require("./routes/products")
 const slavesRouter = require("./routes/slaves")
+const authRouter = require("./routes/auth")
 
 const plantationsRouter = require("./routes/plantations")
 
@@ -32,7 +33,7 @@ app.use('/api/tasks', tasksRouter)
 app.use('/api/products', productsRouter)
 app.use('/api/slaves', slavesRouter)
 app.use('/api/plantations', plantationsRouter)
-
+app.use('/api/auth', authRouter)
 
 app.use((req, res) => {
     res.status(404).json({error: `Маршрут ${req.originalUrl} не найден`})
